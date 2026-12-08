@@ -9,6 +9,21 @@
                 rect[data-level='<%= i %>'] { fill: <%= c %> }
             <% }) %>
             rect[data-level='-1'] { display: none; }
+            .calendar-tooltip {
+                position: absolute;
+                z-index: 10;
+                display: none;
+                padding: 6px 10px;
+                font-size: 12px;
+                line-height: 1.4;
+                color: #fff;
+                white-space: nowrap;
+                pointer-events: none;
+                background: rgba(0, 0, 0, 0.85);
+                border-radius: 3px;
+                transform: translate(-50%, -100%);
+            }
+            .calendar-tooltip strong { font-weight: 600; }
             <% if (process.argv.indexOf("--big") !== -1) { %>
                 .calendar {
                     width: <%= levels.length * 12.12 + 40 %>px;
@@ -42,7 +57,7 @@
                             <% levels.forEach(function (cWeek) { %>
                                 <g transform="translate(<%= WEEK_X %>, 0)">
                                 <% cWeek.forEach(function (cDayLevel) { %>
-                                    <rect class="day" width="10" height="10" x="<%= DAY_X %>" y="<%= DAY_Y %>" data-level="<%= cDayLevel.level %>" data-date="<%= cDayLevel.date %>"></rect>
+                                    <rect class="day" width="10" height="10" x="<%= DAY_X %>" y="<%= DAY_Y %>" data-level="<%= cDayLevel.level %>" data-count="<%= cDayLevel.count %>" data-date="<%= cDayLevel.date %>"></rect>
                                 <% DAY_Y += 12; %>
                                 <% }) %>
                                 <% DAY_Y = 0; %>
@@ -96,5 +111,29 @@
                 </span>
             </div>
         </div>
+        <div class="calendar-tooltip"></div>
+        <script>
+            (function () {
+                var tooltip = document.querySelector(".calendar-tooltip");
+                Array.prototype.forEach.call(document.querySelectorAll("rect.day"), function (day) {
+                    day.addEventListener("mouseenter", function () {
+                        var count = +day.getAttribute("data-count")
+                          , rect = day.getBoundingClientRect()
+                          ;
+                        tooltip.innerHTML = "";
+                        var strong = document.createElement("strong");
+                        strong.textContent = count ? count + (count === 1 ? " commit" : " commits") : "No commits";
+                        tooltip.appendChild(strong);
+                        tooltip.appendChild(document.createTextNode(" on " + day.getAttribute("data-date")));
+                        tooltip.style.display = "block";
+                        tooltip.style.left = (rect.left + rect.width / 2 + window.pageXOffset) + "px";
+                        tooltip.style.top = (rect.top + window.pageYOffset - 6) + "px";
+                    });
+                    day.addEventListener("mouseleave", function () {
+                        tooltip.style.display = "none";
+                    });
+                });
+            })();
+        </script>
     </body>
 </html>

@@ -45,6 +45,7 @@ Options:
 Examples:
   $ git-stats --raw | git-stats-html -o out.html
   $ git-stats --since '1 January 2015' --raw | ./bin/git-stats-html -o out.html --big
+  $ git-stats --authors --raw | git-stats-html -o authors.html
 
 Documentation can be found at https://github.com/IonicaBizau/git-stats-html#readme.
 ```

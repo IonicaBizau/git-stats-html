@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="content-type" content="text/html; charset=utf-8">
+        <title></title>
+        <style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+                font-size: 14px;
+                color: #333;
+                padding: 10px;
+            }
+
+            .authors {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .authors svg {
+                margin: 0 30px 20px 0;
+            }
+
+            .authors path, .authors circle {
+                stroke: #fff;
+                stroke-width: 1;
+            }
+
+            .authors table {
+                border-collapse: collapse;
+            }
+
+            .authors td {
+                padding: 4px 8px;
+            }
+
+            .authors td.value {
+                text-align: right;
+            }
+
+            .authors .color {
+                display: inline-block;
+                width: 10px;
+                height: 10px;
+            }
+
+            .authors tr.total td {
+                border-top: 1px solid #ddd;
+                font-weight: 600;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="authors">
+            <svg width="210" height="210" viewBox="-105 -105 210 210">
+                <% authors.forEach(function (author) { %>
+                    <% if (author.full) { %>
+                        <circle cx="0" cy="0" r="100" fill="<%= author.color %>"><title><%= author.label %>: <%= author.value %> commits (<%= author.percent %>%)</title></circle>
+                    <% } else { %>
+                        <path d="<%= author.path %>" fill="<%= author.color %>"><title><%= author.label %>: <%= author.value %> commits (<%= author.percent %>%)</title></path>
+                    <% } %>
+                <% }) %>
+            </svg>
+            <table>
+                <% authors.forEach(function (author) { %>
+                    <tr>
+                        <td><span class="color" style="background-color: <%= author.color %>"></span></td>
+                        <td><%= author.label %></td>
+                        <td class="value"><%= author.value %></td>
+                        <td class="value"><%= author.percent %>%</td>
+                    </tr>
+                <% }) %>
+                <tr class="total">
+                    <td></td>
+                    <td>Total</td>
+                    <td class="value"><%= total %></td>
+                    <td class="value"></td>
+                </tr>
+            </table>
+        </div>
+    </body>
+</html>

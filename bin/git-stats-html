@@ -30,12 +30,14 @@ new Tilda(`${__dirname}/../package.json`, {
     examples: [
         "git-stats --raw | git-stats-html -o out.html"
       , "git-stats --since '1 January 2015' --raw | ./bin/git-stats-html -o out.html --big"
+      , "git-stats --authors --raw | git-stats-html -o authors.html"
     ]
 }).main(action => {
     gitStatsHtml(action.args.data, (err, result) => {
 
         if (err) {
-            return console.error(err);
+            process.exitCode = 1;
+            return console.error(err.message);
         }
 
         let output = action.options.output.value;
